@@ -144,6 +144,21 @@ describe "OTP authentication" do
     end
   end
 
+  # Special admin users with OTP disabled, such as API users.
+  context "when signing in with an OTP disabled account" do
+    before do
+      user.update!(extended_data: user.extended_data.merge(otp_disabled: true))
+      initiate_sign_in
+    end
+
+    context "with correct credentials" do
+      it "signs in the user normally" do
+        expect(page).to have_content(I18n.t("devise.sessions.signed_in"))
+        expect(page).to have_content(user.name)
+      end
+    end
+  end
+
   def initiate_sign_in
     within "form#session_new_user" do
       fill_in :session_user_email, with: user.email

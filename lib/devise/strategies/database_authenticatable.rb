@@ -49,6 +49,7 @@ module Devise
       # Define which users are required to perform the OTP challenge.
       def otp_challenge_required_on?(resource)
         return false unless resource.is_a?(Decidim::User)
+        return false if resource.extended_data["otp_disabled"] == true
         return true if resource.admin? || resource.role?("user_manager")
 
         # Check if the user has access to admin panel, e.g. participatory space

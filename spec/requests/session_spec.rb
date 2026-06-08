@@ -55,6 +55,33 @@ describe "Session" do
     let(:user) { create(:user, :admin, :confirmed, :admin_terms_accepted, organization: organization) }
 
     it_behaves_like "OTP required user"
+
+    # Specific "special" users, such as API users can be admins but we do not
+    # want to enforce OTP on those users due to the added OTP authentication
+    # complexity for integrating applications.
+    context "with OTP disabled" do
+      let(:user) { create(:user, :admin, :confirmed, :admin_terms_accepted, organization: organization, extended_data: { otp_disabled: true }) }
+
+      context "with correct password" do
+        let(:password) { correct_password }
+
+        it "returns the correct status and redirects" do
+          expect(response).to have_http_status(:redirect)
+          expect(response).to redirect_to("/")
+          expect(current_user).to eq(user)
+        end
+      end
+
+      context "with incorrect password" do
+        let(:password) { "foobar" }
+
+        it "returns the correct status and renders the sign in page" do
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include(invalid_login_message)
+          expect(current_user).to be_nil
+        end
+      end
+    end
   end
 
   context "with user manager admin user" do
