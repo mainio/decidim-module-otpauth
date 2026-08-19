@@ -34,7 +34,7 @@ module Devise::Models
 
       def find_for_otp_authentication(challenge)
         digest = otp_challenge_digest(challenge)
-        with_valid_otp_challenge(Time.current).where(otp_session_challenge: digest).first
+        unscoped.with_valid_otp_challenge(Time.current).where(otp_session_challenge: digest).first
       end
 
       # Uses the same digest algorithm as Devise uses for the expiring user

@@ -89,6 +89,31 @@ describe "OTP authentication" do
       end
     end
 
+    # This is possible e.g. when using the privacy module and the class has a
+    # default scope. With such use cases, the default search functionality
+    # would not work properly.
+    context "when the user is not normally found with the default scope" do
+      include_context "with scoped user"
+
+      it "displays the OTP form" do
+        expect(page).to have_css("form#otp_new_user")
+        expect(page).to have_css("input#user_otp_token")
+      end
+
+      context "with a valid OTP token" do
+        before do
+          within "form#otp_new_user" do
+            fill_in :user_otp_token, with: token
+            find("*[type=submit]").click
+          end
+        end
+
+        it "signs in the user" do
+          expect(page).to have_content(I18n.t("devise.sessions.signed_in"))
+        end
+      end
+    end
+
     context "with an invalid OTP token" do
       let(:token) { "000000" }
 

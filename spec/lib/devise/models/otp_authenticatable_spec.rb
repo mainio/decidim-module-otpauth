@@ -16,6 +16,17 @@ describe Devise::Models::OtpAuthenticatable do
       it "finds the correct user" do
         expect(user.class.find_for_otp_authentication(otp_challenge)).to eq(user)
       end
+
+      # This is possible e.g. when using the privacy module and the class has a
+      # default scope. With such use cases, the default search functionality
+      # would not work properly.
+      context "when the user is not normally found with the default scope" do
+        include_context "with scoped user"
+
+        it "finds the correct user" do
+          expect(user.class.find_for_otp_authentication(otp_challenge)).to eq(user)
+        end
+      end
     end
 
     context "with unexisting OTP challenge" do
