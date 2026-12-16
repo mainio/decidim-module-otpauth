@@ -4,7 +4,7 @@ fi:
       decidim/user:
         otp_token: Vahvistuskoodi
   decidim:
-    adminauth:
+    otpauth:
       devise:
         otp_credentials:
           otp_session_invalid: Vanhentunut tai virheellinen tunnistautumisistunto. Yritä kirjautua sisään uudestaan.
@@ -13,7 +13,7 @@ fi:
             one: Voit pyytää uutta sähköpostia enintään minuutin välein.
             other: Voit pyytää uutta sähköpostia enintään %{count} minuutin välein.
           show:
-            explanation: Hallintakäyttäjien on annettava vahvistuskoodi kirjautuakseen sisään tälle alustalle. Vahvistuskoodi on toimitettu sähköpostiisi. Syötä vahvistuskoodi alla näkyvään kenttään ja paina Jatka-painiketta.
+            explanation: Sinun on annettava vahvistuskoodi kirjautuakseen sisään tälle alustalle. Vahvistuskoodi on toimitettu sähköpostiisi. Syötä vahvistuskoodi alla näkyvään kenttään ja paina Jatka-painiketta.
             submit: Jatka
             title: Kirjautumisen vahvistuskoodi
             new_code:

@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-describe Decidim::Adminauth::Devise::OtpCredentialsController do
+describe Decidim::Otpauth::Devise::OtpCredentialsController do
   routes { Decidim::Core::Engine.routes }
 
   let(:urls) { Decidim::Core::Engine.routes.url_helpers }
@@ -28,7 +28,7 @@ describe Decidim::Adminauth::Devise::OtpCredentialsController do
         action
 
         expect(response).to redirect_to(urls.new_user_session_path)
-        expect(flash[:alert]).to eq(I18n.t("decidim.adminauth.devise.otp_credentials.otp_session_invalid"))
+        expect(flash[:alert]).to eq(I18n.t("decidim.otpauth.devise.otp_credentials.otp_session_invalid"))
         expect(warden.authenticated?(:user)).to be(false)
       end
     end
@@ -95,7 +95,7 @@ describe Decidim::Adminauth::Devise::OtpCredentialsController do
         expect(response).to redirect_to(urls.user_otp_credential_path)
 
         interval = (Devise.otp_token_resend_interval.to_f / 60).ceil
-        expect(flash[:alert]).to eq(I18n.t("decidim.adminauth.devise.otp_credentials.resend_too_fast", count: interval))
+        expect(flash[:alert]).to eq(I18n.t("decidim.otpauth.devise.otp_credentials.resend_too_fast", count: interval))
       end
 
       it "does not update the OTP session" do
@@ -121,7 +121,7 @@ describe Decidim::Adminauth::Devise::OtpCredentialsController do
         post :create
 
         expect(response).to redirect_to(urls.user_otp_credential_path)
-        expect(flash[:notice]).to eq(I18n.t("decidim.adminauth.devise.otp_credentials.resend_success"))
+        expect(flash[:notice]).to eq(I18n.t("decidim.otpauth.devise.otp_credentials.resend_success"))
       end
 
       it "updates the OTP session" do

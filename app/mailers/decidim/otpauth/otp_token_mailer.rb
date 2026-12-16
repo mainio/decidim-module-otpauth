@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Decidim
-  module Adminauth
+  module Otpauth
     class OtpTokenMailer < Decidim::ApplicationMailer
       include Decidim::TranslationsHelper
       include Decidim::SanitizeHelper
@@ -21,7 +21,7 @@ module Decidim
 
           subject = I18n.t(
             "otp_token.subject",
-            scope: "decidim.adminauth.otp_token_mailer",
+            scope: "decidim.otpauth.otp_token_mailer",
             service_name: @service_name
           )
           mail(to: user.email, subject: subject)

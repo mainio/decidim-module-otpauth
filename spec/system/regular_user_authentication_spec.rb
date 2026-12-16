@@ -9,6 +9,8 @@ describe "Regular user authentication" do
   let(:remember_me) { false }
 
   before do
+    allow(Decidim::Otpauth).to receive(:admins_only).and_return(true)
+
     switch_to_host(organization.host)
     visit decidim.new_user_session_path
   end

@@ -1,19 +1,18 @@
-# Decidim::Adminauth
+# Decidim::Otpauth
 
-[![Build Status](https://github.com/mainio/decidim-module-adminauth/actions/workflows/ci_adminauth.yml/badge.svg)](https://github.com/mainio/decidim-module-adminauth/actions)
-[![codecov](https://codecov.io/gh/mainio/decidim-module-adminauth/branch/main/graph/badge.svg)](https://codecov.io/gh/mainio/decidim-module-adminauth)
+[![Build Status](https://github.com/mainio/decidim-module-otpauth/actions/workflows/ci_otpauth.yml/badge.svg)](https://github.com/mainio/decidim-module-otpauth/actions)
+[![codecov](https://codecov.io/gh/mainio/decidim-module-otpauth/branch/main/graph/badge.svg)](https://codecov.io/gh/mainio/decidim-module-otpauth)
 
-Hardened admin access for Decidim. Adds one time login codes requirement for
-admins to make admin access more restricted. The login codes are delivered by
-email to the user during their login attempts.
+Hardened access for Decidim. Adds one time login codes requirement for users to
+make access more restricted. The login codes are delivered by email to the user
+during their login attempts.
 
 The gem has been developed by [Mainio Tech](https://www.mainiotech.fi/).
 
 The authentication logic is highly based on the MIT licensed
 [devise-otp gem](https://github.com/wmlele/devise-otp). This gem integrates more
-deeply with Decidim and narrows down the scope of the OTP logins for admins
-only. The OTP code is also delivered by email instead of an authentication
-application for ease of use and introduction.
+deeply with Decidim. The OTP code is also delivered by email instead of an
+authentication application for ease of use and introduction.
 
 The development has been sponsored by the
 [City of Helsinki](https://www.hel.fi/).
@@ -23,14 +22,14 @@ The development has been sponsored by the
 Add this line to your application's Gemfile:
 
 ```ruby
-gem "decidim-adminauth", github: "mainio/decidim-module-adminauth"
+gem "decidim-otpauth", github: "mainio/decidim-module-otpauth"
 ```
 
 And then execute:
 
 ```bash
 $ bundle
-$ bundle exec rails decidim_adminauth:install:migrations
+$ bundle exec rails decidim_otpauth:install:migrations
 $ bundle exec rails db:migrate
 ```
 
@@ -39,10 +38,10 @@ $ bundle exec rails db:migrate
 After installing this gem, the features provided by this gem are automatically
 enabled.
 
-Admins are required to enter a login code sent to their email addresses in order
-to harden the admin access for the platform. This way if passwords are leaked,
-there is a secondary step required for the attackers to gain access to the
-target user's email address.
+Users are required to enter a login code sent to their email addresses in order
+to harden the access for the platform. This way if passwords are leaked, there
+is a secondary step required for the attackers to gain access to the target
+user's email address.
 
 ## Contributing
 

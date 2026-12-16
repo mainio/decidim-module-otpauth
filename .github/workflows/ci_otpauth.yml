@@ -1,4 +1,4 @@
-name: "[CI] Adminauth"
+name: "[CI] Otpauth"
 on:
   push:
     branches:

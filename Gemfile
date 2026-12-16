@@ -8,12 +8,12 @@ ruby RUBY_VERSION
 # the Gemfile is copied to the development_app folder (almost) as is.
 base_path = ""
 base_path = "../" if File.basename(__dir__) == "development_app"
-require_relative "#{base_path}lib/decidim/adminauth/version"
+require_relative "#{base_path}lib/decidim/otpauth/version"
 
-DECIDIM_VERSION = Decidim::Adminauth.decidim_version
+DECIDIM_VERSION = Decidim::Otpauth.decidim_version
 
 gem "decidim", DECIDIM_VERSION
-gem "decidim-adminauth", path: "."
+gem "decidim-otpauth", path: "."
 
 gem "bootsnap", "~> 1.4"
 

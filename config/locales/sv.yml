@@ -4,7 +4,7 @@ sv:
       decidim/user:
         otp_token: Verifieringskod
   decidim:
-    adminauth:
+    otpauth:
       devise:
         otp_credentials:
           otp_session_invalid: Utgången eller ogiltig autentiseringssession. Försök att logga in igen.
@@ -13,7 +13,7 @@ sv:
             one: Du kan begära ett nytt e-postmeddelande högst varje minut.
             other: Du kan begära ett nytt e-postmeddelande högst var %{count}:e minut.
           show:
-            explanation: Administratörsanvändare måste ange en verifieringskod innan de kan komma åt plattformen. Verifieringskoden har skickats till din e-postadress. Ange verifieringskoden i fältet nedan och tryck på knappen Fortsätt.
+            explanation: Du måste ange en verifieringskod innan de kan komma åt plattformen. Verifieringskoden har skickats till din e-postadress. Ange verifieringskoden i fältet nedan och tryck på knappen Fortsätta.
             submit: Fortsätta
             title: Autentiseringsverifieringskod
             new_code:

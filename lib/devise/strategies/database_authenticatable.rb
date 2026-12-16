@@ -50,6 +50,14 @@ module Devise
       def otp_challenge_required_on?(resource)
         return false unless resource.is_a?(Decidim::User)
         return false if resource.extended_data["otp_disabled"] == true
+        return otp_challenge_required_on_admin?(resource) if Decidim::Otpauth.admins_only
+
+        true
+      end
+
+      # If configured for admins only, use this method instead of
+      # `otp_challenge_required_on?`.
+      def otp_challenge_required_on_admin?(resource)
         return true if resource.admin? || resource.role?("user_manager")
 
         # Check if the user has access to admin panel, e.g. participatory space

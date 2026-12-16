@@ -4,7 +4,7 @@ en:
       decidim/user:
         otp_token: Verification code
   decidim:
-    adminauth:
+    otpauth:
       devise:
         otp_credentials:
           otp_session_invalid: Expired or invalid authentication session. Please try logging in again.
@@ -13,7 +13,7 @@ en:
             one: You can request a new email at most every minute.
             other: You can request a new email at most every %{count} minutes.
           show:
-            explanation: Admin users need to provide a verification code before they can access the platform. The verification code has been sent to your email. Enter the verification code in the field below and press the Continue button.
+            explanation: You need to provide a verification code before they can access the platform. The verification code has been sent to your email. Enter the verification code in the field below and press the Continue button.
             submit: Continue
             title: Authentication verification code
             new_code:

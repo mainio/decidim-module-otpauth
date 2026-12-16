@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Decidim
-  module Adminauth
+  module Otpauth
     module Devise
       class OtpCredentialsController < DeviseController
         include Decidim::DeviseControllers
@@ -111,7 +111,7 @@ module Decidim
         end
 
         def translation_scope
-          "decidim.adminauth.devise.otp_credentials"
+          "decidim.otpauth.devise.otp_credentials"
         end
       end
     end

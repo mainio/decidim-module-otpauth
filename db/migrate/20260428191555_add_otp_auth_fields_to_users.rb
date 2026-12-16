@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class AddAdminAuthFieldsToUsers < ActiveRecord::Migration[6.1]
+class AddOtpAuthFieldsToUsers < ActiveRecord::Migration[6.1]
   def change
     change_table :decidim_users do |t|
       t.string :otp_auth_secret

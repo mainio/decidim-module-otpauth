@@ -21,7 +21,11 @@ describe "Session" do
     I18n.t("devise.failure.not_found_in_database", authentication_keys: authentication_keys)
   end
 
+  let(:use_admins_only) { false }
+
   before do
+    allow(Decidim::Otpauth).to receive(:admins_only).and_return(true) if use_admins_only
+
     post(
       request_path,
       params: { user: { email: email, password: password } },
@@ -99,6 +103,7 @@ describe "Session" do
 
   context "with regular user" do
     let(:user) { create(:user, :confirmed, organization: organization) }
+    let(:use_admins_only) { true }
 
     context "with correct password" do
       let(:password) { correct_password }

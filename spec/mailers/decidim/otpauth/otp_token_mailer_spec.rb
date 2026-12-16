@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-describe Decidim::Adminauth::OtpTokenMailer do
+describe Decidim::Otpauth::OtpTokenMailer do
   let(:organization) { create(:organization) }
   let(:user) { create(:user, :admin, :confirmed, :admin_terms_accepted, organization: organization) }
 

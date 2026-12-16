@@ -4,12 +4,12 @@ require "rails"
 require "decidim/core"
 
 module Decidim
-  module Adminauth
-    # This is the engine that runs on the public interface of adminauth.
+  module Otpauth
+    # This is the engine that runs on the public interface of otpauth.
     class Engine < ::Rails::Engine
-      isolate_namespace Decidim::Adminauth
+      isolate_namespace Decidim::Otpauth
 
-      initializer "decidim_adminauth.add_customizations", before: :add_routing_paths do |app|
+      initializer "decidim_otpauth.add_customizations", before: :add_routing_paths do |app|
         config.to_prepare do
           # models
           ::Decidim::User.include(UserExtensions)
@@ -35,7 +35,7 @@ module Decidim
         #
         # In case you are planning to change this, make sure that the following
         # works:
-        # - Load the login page and login as OTP enabled user (admin)
+        # - Load the login page and login as OTP enabled user
         # - When you see the OTP credentials page, make a change to any file
         #   under the `app` or `config/locales` folders
         # - Reload the OTP credentials page and see that it renders correctly

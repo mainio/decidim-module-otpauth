@@ -15,7 +15,7 @@ describe "OTP authentication" do
   it "displays the OTP credentials page" do
     initiate_sign_in
 
-    expect(page).to have_css("h1", text: I18n.t("decidim.adminauth.devise.otp_credentials.show.title"))
+    expect(page).to have_css("h1", text: I18n.t("decidim.otpauth.devise.otp_credentials.show.title"))
     expect(page).to have_css("form#otp_new_user")
     expect(page).to have_css("input#user_otp_token")
   end
@@ -28,7 +28,7 @@ describe "OTP authentication" do
 
     before do
       initiate_sign_in
-      expect(page).to have_css("h1", text: I18n.t("decidim.adminauth.devise.otp_credentials.show.title"))
+      expect(page).to have_css("h1", text: I18n.t("decidim.otpauth.devise.otp_credentials.show.title"))
       user.reload
     end
 
@@ -124,7 +124,7 @@ describe "OTP authentication" do
         end
 
         expect(page).to have_content(I18n.t("devise.failure.otp_token_invalid"))
-        expect(page).to have_css("h1", text: I18n.t("decidim.adminauth.devise.otp_credentials.show.title"))
+        expect(page).to have_css("h1", text: I18n.t("decidim.otpauth.devise.otp_credentials.show.title"))
       end
     end
 
@@ -136,7 +136,7 @@ describe "OTP authentication" do
 
         find("#resend_code_button").click
 
-        expect(page).to have_content(I18n.t("decidim.adminauth.devise.otp_credentials.resend_too_fast", count: interval))
+        expect(page).to have_content(I18n.t("decidim.otpauth.devise.otp_credentials.resend_too_fast", count: interval))
 
         expect(ActionMailer::Base.deliveries.count).to eq(1)
       end
@@ -147,7 +147,7 @@ describe "OTP authentication" do
 
         find("#resend_code_button").click
 
-        expect(page).to have_content(I18n.t("decidim.adminauth.devise.otp_credentials.resend_success"))
+        expect(page).to have_content(I18n.t("decidim.otpauth.devise.otp_credentials.resend_success"))
         expect(ActionMailer::Base.deliveries.count).to eq(2)
       end
     end
@@ -163,13 +163,13 @@ describe "OTP authentication" do
           find("*[type=submit]").click
         end
 
-        expect(page).to have_content(I18n.t("decidim.adminauth.devise.otp_credentials.otp_session_invalid"))
+        expect(page).to have_content(I18n.t("decidim.otpauth.devise.otp_credentials.otp_session_invalid"))
         expect(page).to have_current_path(decidim.new_user_session_path)
       end
     end
   end
 
-  # Special admin users with OTP disabled, such as API users.
+  # Special users with OTP disabled, such as API users.
   context "when signing in with an OTP disabled account" do
     before do
       user.update!(extended_data: user.extended_data.merge(otp_disabled: true))

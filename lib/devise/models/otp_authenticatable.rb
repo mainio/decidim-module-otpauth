@@ -160,7 +160,7 @@ module Devise::Models
       token = generate_otp_token
       return unless token
 
-      message = Decidim::Adminauth::OtpTokenMailer.otp_token(self, token)
+      message = Decidim::Otpauth::OtpTokenMailer.otp_token(self, token)
       message.deliver_now
 
       token

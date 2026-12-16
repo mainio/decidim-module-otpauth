@@ -23,6 +23,6 @@ shared_context "with scoped user" do
     # Reload the class, just in case
     Decidim.send(:remove_const, :User)
     load "#{Decidim::Core::Engine.root}/app/models/decidim/user.rb"
-    Decidim::User.include(Decidim::Adminauth::UserExtensions)
+    Decidim::User.include(Decidim::Otpauth::UserExtensions)
   end
 end

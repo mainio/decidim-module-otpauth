@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Decidim
-  module Adminauth
+  module Otpauth
     module UserExtensions
       extend ActiveSupport::Concern
 
